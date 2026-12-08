@@ -93,4 +93,4 @@ Tip: use simple file names for media (`istoria-pionierilor.pdf`): lowercase, no 
 
 ## Credits
 
-Header photo: *Pioneer Seventh-day Adventist ministers* (1915), R. H. Terrell. Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pioneer_Adventist_ministers_(1915)-2.jpg).
+Header image: cropped from the *Adventist Pioneer Library* banner on [ellenwhiteaudio.org](https://ellenwhiteaudio.org/ebooks-of-the-pioneers/).

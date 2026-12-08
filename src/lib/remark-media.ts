@@ -82,14 +82,15 @@ function pdfEmbed(url: string, title: string): string {
 </figure>`;
 }
 
-function youtubeEmbed(id: string, title: string): string {
-  const t = escapeHtml(title);
+/** `title` is shown as a caption; a bare URL (no title) gets no caption. */
+function youtubeEmbed(id: string, title: string | undefined): string {
+  const t = escapeHtml(title ?? 'Video YouTube');
   return `<figure class="embed-video">
   <a class="yt-preview" href="https://www.youtube.com/watch?v=${id}" data-youtube-id="${id}" target="_blank" rel="noopener" aria-label="Redă video: ${t}">
     <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
     <span class="yt-preview__play" aria-hidden="true"></span>
   </a>
-  <figcaption>${t}</figcaption>
+  ${title ? `<figcaption>${t}</figcaption>` : ''}
 </figure>`;
 }
 
@@ -113,7 +114,7 @@ function embedFor(link: Link): string | undefined {
   const title = (isBareUrl ? link.title : label) || fileName(link.url);
 
   const ytId = youtubeId(link.url);
-  if (ytId) return youtubeEmbed(ytId, isBareUrl ? (link.title ?? 'Video YouTube') : label);
+  if (ytId) return youtubeEmbed(ytId, isBareUrl ? (link.title ?? undefined) : label);
 
   if (!link.url.startsWith('/media/')) return undefined;
   const ext = path.extname(link.url.split(/[?#]/)[0]!).toLowerCase();

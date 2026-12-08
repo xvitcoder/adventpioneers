@@ -6,7 +6,8 @@
 :root {
   --c-ink: #22201c;
   --c-muted: #6b645a;
-  --c-bg: #faf7f0;
+  --c-bg: #faf7f0; /* page around the content column */
+  --c-content-bg: #f7f3ea; /* content column, one tone darker */
   --c-surface: #ffffff;
   --c-border: #e6dfd0;
   --c-navy: #1f2a44;
@@ -22,6 +23,7 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(31 42 68 / 0.06);
   --container: 72rem;
   --reading: 46rem;
+  --list: 56rem; /* article preview list on the home page */
 }
 
 *,
@@ -50,6 +52,7 @@ main {
   flex: 1;
   width: 100%;
   padding-block: 2.5rem 4rem;
+  background: var(--c-content-bg);
 }
 
 a {
@@ -96,17 +99,19 @@ iframe {
 
 .site-header {
   position: relative;
-  height: clamp(200px, 30vw, 380px);
+  width: 100%;
+  max-width: var(--container); /* same width as the page content, not full screen */
+  margin: 0 auto;
   overflow: hidden;
   background: var(--c-navy);
 }
 
 .site-header__image {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto; /* show the whole image, no cropping */
+  min-height: 110px;
   object-fit: cover;
-  object-position: 50% 22%;
-  filter: sepia(0.35) contrast(1.05);
 }
 
 .site-header__overlay {
@@ -114,14 +119,14 @@ iframe {
   inset: 0;
   display: flex;
   align-items: flex-end;
-  padding-bottom: 1.5rem;
-  background: linear-gradient(to bottom, rgb(20 26 42 / 0) 35%, rgb(20 26 42 / 0.85) 100%);
+  padding-bottom: 0.8rem;
+  background: linear-gradient(to bottom, rgb(20 26 42 / 0) 55%, rgb(20 26 42 / 0.8) 100%);
 }
 
 .site-header__title {
   display: inline-block;
   color: #fff;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -134,10 +139,10 @@ iframe {
 }
 
 .site-header__tagline {
-  margin: 0.35rem 0 0;
+  margin: 0.15rem 0 0;
   color: var(--c-gold-light);
   font-style: italic;
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(0.9rem, 1.6vw, 1.1rem);
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
 }
 
@@ -146,6 +151,9 @@ iframe {
 .site-nav {
   position: sticky;
   top: 0;
+  width: 100%;
+  max-width: var(--container); /* same width as the header image */
+  margin: 0 auto;
   z-index: 50;
   background: var(--c-navy);
   border-bottom: 3px solid var(--c-gold);
@@ -193,6 +201,7 @@ iframe {
   .menu--root {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
   }
 
   .menu__item {
@@ -284,7 +293,7 @@ iframe {
 /* ---------- Generic page bits ---------- */
 
 .page-title {
-  max-width: var(--reading);
+  max-width: var(--list);
   margin: 0 auto 1.5rem;
   font-size: 2rem;
   color: var(--c-navy);
@@ -334,7 +343,7 @@ iframe {
   padding: 0;
   display: grid;
   gap: 1.25rem;
-  max-width: var(--reading);
+  max-width: var(--list);
   margin-inline: auto;
 }
 
@@ -392,6 +401,10 @@ iframe {
   margin: 2rem auto 0;
   font-family: var(--font-sans);
   font-size: 0.95rem;
+}
+
+.pagination {
+  max-width: var(--list);
 }
 
 .pagination__info {

@@ -8,7 +8,7 @@ export const SITE = {
   /** Number of articles per page in the article list. */
   articlesPerPage: 10,
   headerImageCredit:
-    'Fotografie: pionieri adventiști (1915), R. H. Terrell — domeniu public, prin Wikimedia Commons.',
+    'Imagine antet: Adventist Pioneer Library, ellenwhiteaudio.org.',
 } as const;
 
 const dateFormat = new Intl.DateTimeFormat(SITE.locale, {
