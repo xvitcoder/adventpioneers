@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { getArticles } from '../lib/content';
+import { SITE } from '../lib/site';
+
+const all = await getArticles();
+const totalPages = Math.max(1, Math.ceil(all.length / SITE.articlesPerPage));
+---
+
+<BaseLayout>
+  <h1 class="page-title">Articole</h1>
+  <ArticleList articles={all.slice(0, SITE.articlesPerPage)} page={1} totalPages={totalPages} />
+</BaseLayout>

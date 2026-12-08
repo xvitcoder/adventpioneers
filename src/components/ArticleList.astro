@@ -1,0 +1,44 @@
+---
+import type { Article } from '../lib/content';
+import { formatDate, isoDate } from '../lib/site';
+
+interface Props {
+  articles: Article[];
+  page: number;
+  totalPages: number;
+}
+
+const { articles, page, totalPages } = Astro.props;
+const pageUrl = (n: number) => (n === 1 ? '/' : `/pagina/${n}/`);
+---
+
+{articles.length === 0 && <p class="empty">Nu există încă articole.</p>}
+
+<ol class="article-list">
+  {
+    articles.map((a) => (
+      <li>
+        <article class="article-card">
+          <time class="article-card__date" datetime={isoDate(a.date)}>{formatDate(a.date)}</time>
+          <h2 class="article-card__title">
+            <a href={a.url}>{a.title}</a>
+          </h2>
+          {a.excerpt && <p class="article-card__excerpt">{a.excerpt}</p>}
+          <a class="article-card__more" href={a.url} aria-label={`Citește articolul: ${a.title}`}>
+            Citește mai mult →
+          </a>
+        </article>
+      </li>
+    ))
+  }
+</ol>
+
+{
+  totalPages > 1 && (
+    <nav class="pagination" aria-label="Paginare">
+      {page > 1 ? <a href={pageUrl(page - 1)}>← Mai noi</a> : <span />}
+      <span class="pagination__info">Pagina {page} din {totalPages}</span>
+      {page < totalPages ? <a href={pageUrl(page + 1)}>Mai vechi →</a> : <span />}
+    </nav>
+  )
+}

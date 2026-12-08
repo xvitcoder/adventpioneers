@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles } from '../../lib/content';
+import { SITE } from '../../lib/site';
+
+/** Article list pages 2, 3, ... (page 1 is the home page). */
+export const getStaticPaths = (async () => {
+  const all = await getArticles();
+  const totalPages = Math.ceil(all.length / SITE.articlesPerPage);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
+    const page = i + 2;
+    const start = (page - 1) * SITE.articlesPerPage;
+    return {
+      params: { page: String(page) },
+      props: { articles: all.slice(start, start + SITE.articlesPerPage), page, totalPages },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { articles, page, totalPages } = Astro.props;
+---
+
+<BaseLayout title={`Articole — pagina ${page}`}>
+  <h1 class="page-title">Articole <small>pagina {page}</small></h1>
+  <ArticleList articles={articles} page={page} totalPages={totalPages} />
+</BaseLayout>

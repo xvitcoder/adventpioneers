@@ -1,0 +1,27 @@
+---
+import type { MenuNode } from '../lib/content';
+
+interface Props {
+  node: MenuNode;
+  current: string;
+}
+
+const { node, current } = Astro.props;
+const hasChildren = node.children.length > 0;
+---
+
+<li class:list={['menu__item', { 'has-sub': hasChildren, 'is-active': current.startsWith(node.url) }]}>
+  <a href={node.url} aria-current={current === node.url ? 'page' : undefined}>
+    {node.label}
+    {hasChildren && <span class="menu__caret" aria-hidden="true">▾</span>}
+  </a>
+  {
+    hasChildren && (
+      <ul class="menu menu--sub">
+        {node.children.map((child) => (
+          <Astro.self node={child} current={current} />
+        ))}
+      </ul>
+    )
+  }
+</li>

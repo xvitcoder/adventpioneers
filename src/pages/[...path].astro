@@ -1,0 +1,59 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getSiteStructure, nodeTitle } from '../lib/content';
+
+/** One URL per page in content/pages, plus one per menu folder. */
+export const getStaticPaths = (async () => {
+  const { nodes } = await getSiteStructure();
+  return nodes.map((node) => ({
+    params: { path: node.url.replace(/^\/|\/$/g, '') },
+    props: { node },
+  }));
+}) satisfies GetStaticPaths;
+
+const { node } = Astro.props;
+const title = nodeTitle(node);
+const rendered = node.entry ? await render(node.entry) : undefined;
+const Content = rendered?.Content;
+---
+
+<BaseLayout title={title} description={node.entry?.data.description}>
+  <Breadcrumbs crumbs={node.crumbs} />
+  <article class="article">
+    <header class="article__header">
+      <h1>{title}</h1>
+    </header>
+    {
+      Content && (
+        <div class="prose">
+          <Content />
+        </div>
+      )
+    }
+    {
+      node.isFolder && node.children.length > 0 && (
+        <section class="section-index" aria-label="În această secțiune">
+          {Content && <h2>În această secțiune</h2>}
+          <ul class="section-index__list">
+            {node.children.map((child) => (
+              <li>
+                <a href={child.url}>
+                  <span class="section-index__icon" aria-hidden="true">
+                    {child.isFolder ? '📁' : '📄'}
+                  </span>
+                  <span>
+                    <strong>{nodeTitle(child)}</strong>
+                    {child.entry?.data.description && <small>{child.entry.data.description}</small>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

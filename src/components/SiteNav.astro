@@ -1,0 +1,30 @@
+---
+import MenuItem from './MenuItem.astro';
+import { getSiteStructure } from '../lib/content';
+
+const { menu } = await getSiteStructure();
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const onArticles = current === '/' || current.startsWith('/articole/') || current.startsWith('/pagina/');
+---
+
+<nav class="site-nav" aria-label="Meniu principal">
+  <div class="container site-nav__inner">
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="meniu">
+      <span aria-hidden="true">☰</span> Meniu
+    </button>
+    <ul id="meniu" class="menu menu--root">
+      <li class:list={['menu__item', { 'is-active': onArticles }]}>
+        <a href="/" aria-current={current === '/' ? 'page' : undefined}>Articole</a>
+      </li>
+      {menu.map((node) => <MenuItem node={node} current={current} />)}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-nav__toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+</script>

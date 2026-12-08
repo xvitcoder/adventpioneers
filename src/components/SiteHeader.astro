@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import headerImage from '../assets/header-pioneers.jpg';
+import { SITE } from '../lib/site';
+---
+
+<header class="site-header">
+  <Image
+    src={headerImage}
+    alt="Pionieri adventiști de ziua a șaptea, fotografie din 1915"
+    class="site-header__image"
+    widths={[640, 1024, 1600, 2400]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="site-header__overlay">
+    <div class="container">
+      <a class="site-header__title" href="/">{SITE.name}</a>
+      <p class="site-header__tagline">{SITE.tagline}</p>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  /** Page title (site name is appended automatically). */
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { title } = Astro.props;
+const description = Astro.props.description ?? SITE.description;
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <SiteHeader />
+    <SiteNav />
+    <main id="continut" class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>© {new Date().getFullYear()} {SITE.name} · adventpioneers.org</p>
+        <p class="site-footer__credit">{SITE.headerImageCredit}</p>
+      </div>
+    </footer>
+
+    <script>
+      // YouTube previews: load the real player only when the visitor clicks.
+      document.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-youtube-id]');
+        if (!link) return;
+        event.preventDefault();
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtubeId}?autoplay=1`;
+        iframe.title = link.getAttribute('aria-label') ?? 'Video YouTube';
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.className = 'yt-frame';
+        link.replaceWith(iframe);
+      });
+    </script>
+  </body>
+</html>
