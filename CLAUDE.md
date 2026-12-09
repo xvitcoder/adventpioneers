@@ -34,6 +34,7 @@ Content conventions for authors are in `README.md`; this file records the requir
 
 - **Header image:** the *Adventist Pioneer Library* banner from ellenwhiteaudio.org (`src/assets/header-pioneers.jpg`), with the text band below the portraits **cropped off**. It's a third-party image; the owner should confirm permission before launch.
 - **Header:** not full screen width. It's the same width as the content column (`--container`, 72rem), with **no top spacing** and **square corners**, and is about 40% shorter than the first version.
+- **Menu order:** Articole, Biblioteca, Despre noi, Contact (set by the folder number prefixes).
 - **Menu:** the **same width as the header image**, items **centered horizontally** (desktop). Stays left-aligned as a vertical list on mobile.
 - **Content column** (`--c-content-bg`) is a **slightly darker tone** than the page around it. The owner asked to make it lighter twice; keep it subtle (currently `#f7f3ea` on `#faf7f0`).
 - **Article preview list** is wider than the reading column (`--list`, 56rem). Single articles/pages keep the narrower reading width (`--reading`).
@@ -51,7 +52,7 @@ Content conventions for authors are in `README.md`; this file records the requir
 ## Biblioteca → Video (YouTube channel)
 
 - Content comes from the owner's channel **https://www.youtube.com/@AdventPioneers/playlists**.
-- **One page per playlist**, named after the playlist, in `content/pages/02-Biblioteca/02-Video/`, in channel order.
+- **One page per playlist**, named after the playlist, in `content/pages/01-Biblioteca/02-Video/`, in channel order.
 - Each video is shown **with a preview, playing online**, plus its title, publish date, length and description.
 - **Do not include Russian-language playlists or videos.** Check the real video title and description, not just the playlist listing: YouTube can auto-translate titles in listings.
 - **Fetch metadata only** (title, description, dates). **Never download the videos.** Use `yt-dlp --flat-playlist` / `--skip-download`.

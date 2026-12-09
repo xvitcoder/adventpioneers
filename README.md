@@ -32,17 +32,17 @@ Create a Markdown file anywhere under `content/pages/`. Folders become menus and
 
 ```
 content/pages/
-├── 01-Despre noi/
-│   ├── index.md                 <- optional intro text for the "Despre noi" page
-│   ├── 01-Cine suntem.md
-│   └── 02-Crezul nostru.md
-├── 02-Biblioteca/
+├── 01-Biblioteca/
 │   ├── 01-Cărți/
 │   │   ├── 01-Istoria pionierilor.md
 │   │   ├── media/istoria-pionierilor.pdf
 │   │   └── 02-Studii biblice/
 │   │       └── Sabatul în Scriptură.md
-│   └── 02-Video/Documentare.md
+│   └── 02-Video/01-Adevărul Prezent.md
+├── 02-Despre noi/
+│   ├── index.md                 <- optional intro text for the "Despre noi" page
+│   ├── 01-Cine suntem.md
+│   └── 02-Crezul nostru.md
 └── 03-Contact.md                <- top-level menu item without a sub-menu
 ```
 
