@@ -15,7 +15,7 @@ Content conventions for authors are in `README.md`; this file records the requir
 - A **religious blog** (Seventh-day Adventist pioneers) for the domain `adventpioneers.org`.
 - **Articles only, no comments**, no user accounts, **no database**.
 - The interface language is **Romanian** (menus, buttons, dates: `ro-RO`).
-- Built with **TypeScript + Astro** as a **static site**. New content is published by adding a Markdown file and rebuilding (`npm run build`, or a Git-connected host).
+- Built with **TypeScript + Astro** as a **static site**. New content is published by adding a Markdown file and pushing to `main` (see *Deployment*).
 
 ## Content rules (owner-defined, keep them)
 
@@ -48,6 +48,19 @@ Content conventions for authors are in `README.md`; this file records the requir
 - **Do not include Russian-language playlists or videos.** Check the real video title and description, not just the playlist listing: YouTube can auto-translate titles in listings.
 - **Fetch metadata only** (title, description, dates). **Never download the videos.** Use `yt-dlp --flat-playlist` / `--skip-download`.
 - Many descriptions link to slide PDFs on the old WordPress site (`adventpioneers.org/wp-content/...`), which currently return 404.
+
+## Deployment (GitHub Pages)
+
+- **Live site:** https://adventpioneers.org (HTTPS enforced). Repository: https://github.com/xvitcoder/adventpioneers
+- **Every push to `main` deploys automatically** via `.github/workflows/deploy.yml` (`withastro/action` builds, `actions/deploy-pages` publishes). It can also be started manually (`workflow_dispatch`, or `gh run rerun <id>`). Takes about a minute.
+- Pages source is **GitHub Actions** (Settings → Pages), not a branch.
+- **Custom domain:** set by `public/CNAME` (`adventpioneers.org`). Don't remove it; without it the site would move to `xvitcoder.github.io/adventpioneers/`, where links break because the site is built for the domain root (`site` in `astro.config.ts`). `https://xvitcoder.github.io/adventpioneers/` redirects to the domain.
+- **DNS** (registrar's nameservers `ns27/ns28.domaincontrol.com`, GoDaddy):
+  - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `CNAME` `www` → `xvitcoder.github.io` (GitHub redirects `www` to the bare domain)
+  - The old host `92.205.4.253` was removed. Leave `MX` (email) records alone when editing DNS.
+- **HTTPS certificate:** Let's Encrypt, issued and renewed automatically by GitHub, covers `adventpioneers.org` and `www`. If it ever stops working, clear and re-save the custom domain in Settings → Pages to make GitHub retry.
+- Check status: `gh run list`, `gh api repos/xvitcoder/adventpioneers/pages`, `dig +short adventpioneers.org`.
 
 ## Technical notes
 
