@@ -89,7 +89,26 @@ Tip: use simple file names for media (`istoria-pionierilor.pdf`): lowercase, no 
 
 ## Deploying
 
-`npm run build` produces a fully static site in `dist/`. Any static host works. With Netlify, Cloudflare Pages or GitHub Pages connected to the Git repository, each push rebuilds the site automatically (build command `npm run build`, output folder `dist`).
+The site is hosted on **GitHub Pages** at <https://adventpioneers.org>.
+
+**To publish**, commit and push to `main`:
+
+```sh
+git add content/
+git commit -m "Add article: ..."
+git push
+```
+
+The workflow `.github/workflows/deploy.yml` builds and publishes the site in about a minute. Progress is shown under the repository's **Actions** tab. If the build fails (e.g. an invalid date folder), the live site stays unchanged; fix the error and push again. Run `npm run build` locally first to catch errors before pushing.
+
+Setup, for reference:
+
+- **Settings → Pages:** source *GitHub Actions*, custom domain `adventpioneers.org`, *Enforce HTTPS* on.
+- **Custom domain** is kept in `public/CNAME`; don't delete it.
+- **DNS:** four `A` records for `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `CNAME` for `www` → `xvitcoder.github.io`.
+- **HTTPS certificate** (Let's Encrypt) is issued and renewed by GitHub automatically.
+
+`npm run build` produces a plain static site in `dist/`, so it can also be moved to any other static host.
 
 ## Credits
 
