@@ -2,8 +2,11 @@
  * Content layer: turns the Markdown files in content/ into articles, pages and the menu tree.
  * All structure comes from the folder layout; no database involved.
  */
+import path from 'node:path';
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { parseName } from './paths.ts';
+import siteLogo from '../assets/logo-advent-pioneers.png';
 
 /** First URL segments used by the site itself; page folders can't use them. */
 const RESERVED_SEGMENTS = new Set(['articole', 'pagina', 'media', '404']);
@@ -24,7 +27,39 @@ export interface Article {
   date: Date;
   url: string;
   excerpt: string;
+  /** Image for the article list: front matter `image`, else the first image in the text, else the site logo. */
+  image: ImageMetadata;
+  /** True when `image` is the site logo fallback. */
+  imageIsFallback: boolean;
   params: { year: string; month: string; day: string; slug: string };
+}
+
+/** Every image in content/articles, so list thumbnails can be optimized by astro:assets. */
+const articleImages = import.meta.glob<ImageMetadata>(
+  '/content/articles/**/*.{png,jpg,jpeg,webp,gif,avif,PNG,JPG,JPEG,WEBP,GIF,AVIF}',
+  { eager: true, import: 'default' },
+);
+
+/** First local image referenced in the Markdown body (`![...](media/x.jpg)`). */
+function firstBodyImage(markdown: string): string | undefined {
+  for (const m of markdown.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)/g)) {
+    const src = m[1]!;
+    if (!/^([a-z]+:|\/\/|\/)/i.test(src)) return src;
+  }
+  return undefined;
+}
+
+function articleImage(entry: CollectionEntry<'articles'>, where: string): Pick<Article, 'image' | 'imageIsFallback'> {
+  const dir = path.posix.dirname(`/content/articles/${entry.id}`);
+  const fromFrontmatter = entry.data.image;
+  const rel = fromFrontmatter ?? firstBodyImage(entry.body ?? '');
+  if (rel) {
+    const key = path.posix.normalize(path.posix.join(dir, decodeURI(rel)));
+    const image = articleImages[key];
+    if (image) return { image, imageIsFallback: false };
+    if (fromFrontmatter) throw new Error(`${where}: imaginea "${rel}" din câmpul image nu a fost găsită`);
+  }
+  return { image: siteLogo, imageIsFallback: true };
 }
 
 /** Builds a short plain-text summary from the start of the Markdown body. */
@@ -74,6 +109,7 @@ function toArticle(entry: CollectionEntry<'articles'>): Article {
     date,
     url: `/articole/${params.year}/${params.month}/${params.day}/${params.slug}/`,
     excerpt: entry.data.description ?? makeExcerpt(entry.body ?? ''),
+    ...articleImage(entry, where),
     params,
   };
 }

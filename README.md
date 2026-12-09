@@ -58,6 +58,7 @@ content/pages/
 ---
 title: Speranța binecuvântată       # default: from the file name
 description: Short summary          # default: first paragraph (articles)
+image: media/poza.jpg               # article list image; default: first image in the text, else the site logo
 draft: true                         # hidden on the live site, visible in `npm run dev`
 ---
 ```

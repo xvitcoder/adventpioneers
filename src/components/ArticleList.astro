@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Article } from '../lib/content';
 import { formatDate, isoDate } from '../lib/site';
 
@@ -19,14 +20,19 @@ const pageUrl = (n: number) => (n === 1 ? '/' : `/pagina/${n}/`);
     articles.map((a) => (
       <li>
         <article class="article-card">
-          <time class="article-card__date" datetime={isoDate(a.date)}>{formatDate(a.date)}</time>
-          <h2 class="article-card__title">
-            <a href={a.url}>{a.title}</a>
-          </h2>
-          {a.excerpt && <p class="article-card__excerpt">{a.excerpt}</p>}
-          <a class="article-card__more" href={a.url} aria-label={`Citește articolul: ${a.title}`}>
-            Citește mai mult →
+          <a class="article-card__image" class:list={{ 'is-fallback': a.imageIsFallback }} href={a.url} tabindex="-1" aria-hidden="true">
+            <Image src={a.image} alt="" width={640} widths={[320, 640]} sizes="(min-width: 40rem) 15rem, 100vw" format="webp" />
           </a>
+          <div class="article-card__body">
+            <time class="article-card__date" datetime={isoDate(a.date)}>{formatDate(a.date)}</time>
+            <h2 class="article-card__title">
+              <a href={a.url}>{a.title}</a>
+            </h2>
+            {a.excerpt && <p class="article-card__excerpt">{a.excerpt}</p>}
+            <a class="article-card__more" href={a.url} aria-label={`Citește articolul: ${a.title}`}>
+              Citește mai mult →
+            </a>
+          </div>
         </article>
       </li>
     ))

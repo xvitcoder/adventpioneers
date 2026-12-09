@@ -37,8 +37,16 @@ Content conventions for authors are in `README.md`; this file records the requir
 - **Menu:** the **same width as the header image**, items **centered horizontally** (desktop). Stays left-aligned as a vertical list on mobile.
 - **Content column** (`--c-content-bg`) is a **slightly darker tone** than the page around it. The owner asked to make it lighter twice; keep it subtle (currently `#f7f3ea` on `#faf7f0`).
 - **Article preview list** is wider than the reading column (`--list`, 56rem). Single articles/pages keep the narrower reading width (`--reading`).
+- **Article list rows have an image** on the left (stacked on top on mobile). **Rows, not columns** (the owner explicitly rejected a column/grid layout). The image comes from front matter `image:`, else the first image in the text, else the site logo. Thumbnails are optimized by `astro:assets` (WebP, 320/640 px).
 - **Logo / browser-tab icon:** `src/assets/logo-advent-pioneers.png` (globe with three angels), used for `public/favicon.ico`, `favicon-32.png` and `apple-touch-icon.png`.
 - Palette: navy, parchment, muted gold. Serif fonts for text.
+
+## Articles imported from Advent Messenger
+
+- The current articles are **Romanian translations** of posts from **https://adventmessenger.org/**; the owner says they **have permission**.
+- Each translated article ends with a source line: `Sursa: Advent Messenger, traducere din limba engleză. Articolul original: <link>`.
+- Use the original publish date for the folder, the WordPress featured image as `image:`, and keep the original media file names in `media/`.
+- Ellen G. White book titles use the Romanian names (*Tragedia veacurilor*, *Solii alese*, *Mărturii pentru comunitate*, *Evenimentele ultimelor zile*), with English edition page numbers marked `(ed. engleză)`. Bible quotes use the Cornilescu wording.
 
 ## Biblioteca → Video (YouTube channel)
 

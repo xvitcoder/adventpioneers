@@ -8,6 +8,8 @@ const frontmatter = z.object({
   title: z.string().optional(),
   /** Short summary shown in the article list (default: start of the text). */
   description: z.string().optional(),
+  /** Image shown in the article list, relative to the Markdown file (`media/poza.jpg`). */
+  image: z.string().optional(),
   /** Set to `true` to hide the article/page without deleting it. */
   draft: z.boolean().default(false),
 });
