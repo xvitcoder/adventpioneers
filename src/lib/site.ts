@@ -1,7 +1,7 @@
 /** Site-wide settings. Edit these to change names, texts and list size. */
 export const SITE = {
   name: 'Advent Pioneers',
-  tagline: 'Pe urmele pionierilor adventiști',
+  tagline: 'Pe urmele pionierilor adventiști de ziua a șaptea',
   description: 'Articole, cărți și materiale despre credința și istoria pionierilor adventiști de ziua a șaptea.',
   lang: 'ro',
   locale: 'ro-RO',
